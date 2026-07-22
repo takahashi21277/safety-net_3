@@ -1,0 +1,385 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:"Yu Gothic","Meiryo",sans-serif;
+    background:#f5f8fc;
+    color:#333;
+}
+
+/* ===================
+HEADER
+=================== */
+
+.hero{
+    background:
+    linear-gradient(
+        135deg,
+        #003d82,
+        #005baa,
+        #0078d4
+    );
+
+    color:white;
+    padding:50px 20px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    top:-120px;
+    right:-100px;
+}
+
+.hero-inner{
+    max-width:1200px;
+    margin:auto;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.sanix-logo{
+    display:inline-block;
+    padding:8px 25px;
+    border:2px solid rgba(255,255,255,.4);
+    border-radius:30px;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:2.8rem;
+    margin-bottom:10px;
+}
+
+.hero p{
+    opacity:.95;
+}
+
+/* ===================
+CARD LAYOUT
+=================== */
+
+.card-container{
+    width:95%;
+    max-width:1600px;
+    margin:40px auto;
+
+    display:grid;
+    grid-template-columns:repeat(4,minmax(240px,1fr));
+    gap:20px;
+}
+
+/* ===================
+CARD
+=================== */
+
+.card-flip{
+    height:330px;
+    perspective:1500px;
+}
+
+.card-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transform-style:preserve-3d;
+    transition:0.8s;
+}
+
+.card-flip:hover .card-inner{
+    transform:rotateY(180deg);
+}
+
+.card-front,
+.card-back{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:white;
+
+    border-radius:24px;
+
+    backface-visibility:hidden;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+}
+
+/* ===================
+FRONT
+=================== */
+
+.card-front{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.card-front h3{
+    color:#005baa;
+    font-size:1.2rem;
+    min-height:55px;
+    margin-bottom:10px;
+}
+
+.card-front p{
+    color:#666;
+    line-height:1.6;
+}
+
+.dept{
+    margin-top:15px;
+    font-size:0.9rem;
+    font-weight:bold;
+    color:#444;
+}
+
+.care-card{
+    border-top:6px solid #005baa;
+}
+
+.labor-card{
+    border-top:6px solid #28a745;
+}
+
+.child-card{
+    border-top:6px solid #ff9800;
+}
+
+.work-card{
+    border-top:6px solid #d32f2f;
+}
+
+.care-card h3{
+    color:#005baa;
+  font-size:1.2rem;
+    min-height:55px;
+    margin-bottom:10px;
+}
+
+.labor-card h3{
+    color:#28a745;
+  font-size:1.2rem;
+    min-height:55px;
+    margin-bottom:10px;
+}
+
+.child-card h3{
+    color:#ff9800;
+  font-size:1.2rem;
+    min-height:55px;
+    margin-bottom:10px;
+}
+
+.work-card h3{
+    color:#d32f2f;
+  font-size:1.2rem;
+    min-height:55px;
+    margin-bottom:10px;
+}
+
+/* ===================
+ICON
+=================== */
+
+.icon-circle{
+    width:90px;
+    height:90px;
+
+    margin-bottom:30px;
+
+    border-radius:50%;
+
+    position:relative;
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,.12);
+
+    background:linear-gradient(
+        135deg,
+        #ffb74d,
+        #ff9800
+    );
+}
+
+.card-front h3{
+    margin-bottom:12px;
+}
+
+.icon-circle i{
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:
+        translate(-50%,-60%);
+
+    font-size:48px;
+
+    color:white;
+
+    text-shadow:
+        0 5px 10px rgba(0,0,0,.25);
+
+    filter:
+        drop-shadow(0 8px 10px rgba(0,0,0,.2));
+}
+
+
+.care{
+    background:linear-gradient(135deg,#0078d4,#005baa);
+}
+
+.labor{
+    background:linear-gradient(135deg,#43d17c,#28a745);
+}
+
+.child{
+    background:linear-gradient(135deg,#ffb74d,#ff9800);
+}
+
+.work{
+    background:linear-gradient(135deg,#ef5350,#d32f2f);
+}
+
+/* ===================
+BACK
+=================== */
+
+.card-back{
+    transform:rotateY(180deg);
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+}
+
+.card-back ul{
+    list-style:none;
+    padding:0;
+    margin:15px 0;
+
+    display:inline-block; /* ポイント */
+    text-align:left;      /* ☑の位置を揃える */
+}
+
+.card-back li{
+    margin-bottom:10px;
+    color:#555;
+}
+
+.card-back li::before{
+    content:"✓ ";
+    color:#0078d4;
+    font-weight:bold;
+}
+
+/* ===================
+BUTTON
+=================== */
+
+.btn{
+    display:block;
+
+    margin:15px auto 0;
+
+    padding:10px 20px;
+
+    border-radius:30px;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:linear-gradient(
+        135deg,
+        #0078d4,
+        #005baa
+    );
+
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 8px 20px rgba(0,91,170,.3);
+}
+
+/* ===================
+FOOTER
+=================== */
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#777;
+}
+
+/* 共通 */
+
+.back-title{
+    font-size:1.5rem;
+    font-weight:bold;
+    margin-bottom:15px;
+
+    opacity:0;
+    transform:translateY(-60px);
+
+    transition:all .7s cubic-bezier(.17,.89,.32,1.28);
+}
+
+.card-flip:hover .back-title{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* SAFETY NET */
+
+.care-title{
+    color:#005baa;
+}
+
+/* ケア相談窓口 */
+
+.labor-title{
+    color:#28a745;
+}
+
+/* 育児休業相談窓口 */
+
+.child-title{
+    color:#ff9800;
+}
+
+/* 研修講師相談 */
+
+.work-title{
+    color:#d32f2f;
+}
+
+.card-flip:hover .back-title{
+    opacity:1;
+    transform:translateY(0);
+}
